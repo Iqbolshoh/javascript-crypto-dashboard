@@ -67,7 +67,7 @@ This project was created to practice and demonstrate:
 
 
 <pre>
-crypto-dashboard/
+javascript-crypto-dashboard/
 │
 ├── index.html
 ├── style.css
@@ -84,7 +84,7 @@ crypto-dashboard/
 
 1. Clone repository:
 ```bash
-git clone https://github.com/your-username/crypto-dashboard.git
+git clone https://github.com/Iqbolshoh/javascript-crypto-dashboard.git
 ```
 
 ## 📱 Responsive Design
