@@ -1,6 +1,6 @@
 # 📊 javascript-crypto-dashboard
 
-**Crypto Mood Dashboard**: a one-page crypto dashboard in plain HTML, CSS and JavaScript. It shows Bitcoin and Ethereum price cards and a **Market Mood** card (🔥 Bullish, 😐 Neutral or ⚠️ Bearish) on a dark glassmorphism background. The prices refresh every 2 seconds.
+**Crypto Mood — JavaScript Crypto Dashboard**: a one-page crypto dashboard in plain HTML, CSS and JavaScript. It shows Bitcoin and Ethereum price cards and a **Market Mood** card (🔥 Bullish, 😐 Neutral or ⚠️ Bearish) on a dark glassmorphism background. The prices refresh every 2 seconds.
 
 ![HTML5](https://img.shields.io/badge/HTML5-E34F26?logo=html5&logoColor=white)
 ![CSS3](https://img.shields.io/badge/CSS3-1572B6?logo=css3&logoColor=white)
