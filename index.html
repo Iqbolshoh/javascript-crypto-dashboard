@@ -11,27 +11,28 @@
   <div class="container">
 
     <header>
-      <h1>📊 Crypto Mood Dashboard</h1>
-      <p>Live market vibe & simple analytics UI</p>
+      <h1><span class="logo" aria-hidden="true">📊</span> <span class="title">Crypto Mood Dashboard</span></h1>
+      <p>Market vibe & simple analytics UI</p>
+      <p class="badge">🎲 Simulated prices · updates every 2 s</p>
     </header>
 
     <div class="grid">
 
       <div class="card">
         <h3>Bitcoin</h3>
-        <p id="btc">$0</p>
-        <span>+2.4% today</span>
+        <p id="btc">—</p>
+        <span id="btc-change">&nbsp;</span>
       </div>
 
       <div class="card">
         <h3>Ethereum</h3>
-        <p id="eth">$0</p>
-        <span>-1.2% today</span>
+        <p id="eth">—</p>
+        <span id="eth-change">&nbsp;</span>
       </div>
 
       <div class="card mood">
         <h3>Market Mood</h3>
-        <p id="mood">Neutral</p>
+        <p id="mood" aria-live="polite">—</p>
       </div>
 
     </div>
