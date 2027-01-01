@@ -14,13 +14,15 @@ body {
   display: flex;
   justify-content: center;
   align-items: center;
-  overflow: hidden;
+  padding: 40px 0;
+  overflow-x: hidden;
 }
 
 /* floating glow background */
 body::before {
   content: "";
-  position: absolute;
+  position: fixed;
+  pointer-events: none;
   width: 500px;
   height: 500px;
   background: #22c55e;
@@ -32,7 +34,8 @@ body::before {
 
 body::after {
   content: "";
-  position: absolute;
+  position: fixed;
+  pointer-events: none;
   width: 400px;
   height: 400px;
   background: #06b6d4;
@@ -58,8 +61,13 @@ header h1 {
   font-size: 32px;
   font-weight: 700;
   letter-spacing: -1px;
+}
+
+/* gradient on the words only: background-clip would paint the emoji as a solid block */
+header h1 .title {
   background: linear-gradient(90deg, #22c55e, #06b6d4);
   -webkit-background-clip: text;
+  background-clip: text;
   -webkit-text-fill-color: transparent;
 }
 
@@ -67,6 +75,16 @@ header p {
   margin-top: 6px;
   font-size: 13px;
   opacity: 0.6;
+}
+
+header .badge {
+  display: inline-block;
+  margin-top: 12px;
+  padding: 4px 12px;
+  border: 1px solid rgba(255,255,255,0.15);
+  border-radius: 999px;
+  font-size: 12px;
+  opacity: 0.75;
 }
 
 /* GRID */
@@ -129,6 +147,16 @@ header p {
   opacity: 0.6;
 }
 
+.card span.up {
+  color: #22c55e;
+  opacity: 1;
+}
+
+.card span.down {
+  color: #ef4444;
+  opacity: 1;
+}
+
 /* MOOD CARD */
 .mood {
   text-align: center;
@@ -140,6 +168,10 @@ header p {
   margin-top: 10px;
   transition: 0.3s;
 }
+
+#mood[data-mood="bullish"] { color: #22c55e; }
+#mood[data-mood="neutral"] { color: #fbbf24; }
+#mood[data-mood="bearish"] { color: #ef4444; }
 
 /* PULSE EFFECT */
 #mood::after {
@@ -163,5 +195,16 @@ header p {
 @media (max-width: 768px) {
   .grid {
     grid-template-columns: 1fr;
+  }
+
+  header h1 {
+    font-size: 26px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card::before,
+  #mood::after {
+    animation: none;
   }
 }

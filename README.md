@@ -1,6 +1,6 @@
 # 📊 javascript-crypto-dashboard
 
-**Crypto Mood — JavaScript Crypto Dashboard**: a one-page crypto dashboard in plain HTML, CSS and JavaScript. It shows Bitcoin and Ethereum price cards and a **Market Mood** card (🔥 Bullish, 😐 Neutral or ⚠️ Bearish) on a dark glassmorphism background. The prices refresh every 2 seconds.
+**Crypto Mood — JavaScript Crypto Dashboard**: a one-page crypto dashboard in plain HTML, CSS and JavaScript. It shows Bitcoin and Ethereum price cards with their change for the day, and a **Market Mood** card (🔥 Bullish, 😐 Neutral or ⚠️ Bearish) on a dark glassmorphism background. The prices move every 2 seconds.
 
 ![HTML5](https://img.shields.io/badge/HTML5-E34F26?logo=html5&logoColor=white)
 ![CSS3](https://img.shields.io/badge/CSS3-1572B6?logo=css3&logoColor=white)
@@ -10,7 +10,7 @@
 
 ![Crypto Mood Dashboard on a desktop](screenshots/01-desktop.webp)
 
-> 🎲 **Simulated data.** The prices are random numbers generated in the browser (`Math.random()`); the app calls no API and needs no key. It is a UI demo, not market data.
+> 🎲 **Simulated data.** The prices are a random walk generated in the browser (`Math.random()`); the app calls no API and needs no key. The page says so in a badge under the title. It is a UI demo, not market data.
 
 ## 📑 Table of Contents
 
@@ -26,32 +26,44 @@
 
 ## ✨ Features
 
-- 💹 **Two price cards**: Bitcoin and Ethereum, each with a daily change line.
-- 🔁 **Auto refresh**: new simulated prices every 2 seconds, with no page reload.
-- 📈 **Market Mood card**: the Bitcoin price picks 🔥 Bullish (green), 😐 Neutral (yellow) or ⚠️ Bearish (red), with a pulsing dot in the same colour.
+- 💹 **Two price cards**: Bitcoin and Ethereum, formatted like `$62,976.69`.
+- 📊 **Change for the day**: each card shows the percentage against its opening price, green when up and red when down.
+- 🔁 **Auto refresh**: the prices take a small random step every 2 seconds, with no page reload.
+- 📈 **Market Mood card**: Bitcoin up more than 1 % is 🔥 Bullish (green), down more than 1 % is ⚠️ Bearish (red), anything between is 😐 Neutral (yellow), with a pulsing dot in the same colour. All three states really occur.
+- 🎲 **Honest label**: a "Simulated prices · updates every 2 s" badge under the title.
 - 🪟 **Glassmorphism cards**: translucent background, `backdrop-filter` blur and an animated light line along the top edge.
 - ✨ **Hover effect**: a card lifts and gets a green glow under the pointer.
-- 🌌 **Glow background**: two blurred green and cyan spots on a dark radial gradient.
-- 📱 **Responsive**: three columns on wide screens, one column below 768 px.
+- 🌌 **Glow background**: two blurred green and cyan spots on a dark radial gradient, fixed so they never widen the page.
+- 📱 **Responsive**: three columns on wide screens, one column below 768 px, scrollable on short screens.
+- ♿ **Accessible touches**: the mood is announced by screen readers (`aria-live`), animations stop with `prefers-reduced-motion`.
 - ⚡ **No dependencies**: one HTML file, one stylesheet, one script. Nothing to install or build.
 
 ## 📸 Screenshots
 
-| 🖥 Desktop | ✨ Card hover |
+### 🖥 Desktop
+
+| 🏠 Dashboard | ✨ Card hover |
 |---|---|
 | ![Dashboard on a desktop](screenshots/01-desktop.webp) | ![Bitcoin card lifted on hover](screenshots/02-card-hover.webp) |
 
-| 📟 Tablet (820 px) | 📱 Mobile (390 px) |
-|---|---|
-| ![Dashboard on a tablet](screenshots/03-tablet.webp) | ![Dashboard on a phone](screenshots/04-mobile.webp) |
+| 🔥 Bullish | 😐 Neutral | ⚠️ Bearish |
+|---|---|---|
+| ![Bullish mood](screenshots/03-bullish.webp) | ![Neutral mood](screenshots/04-neutral.webp) | ![Bearish mood](screenshots/05-bearish.webp) |
 
-The numbers differ between shots because every load generates new random prices.
+### 📟 Tablet and 📱 phone
+
+| Tablet (820 px) | Phone (390 × 844) | Short phone (390 × 600, full page) | Phone landscape (844 × 390) |
+|---|---|---|---|
+| ![Dashboard on a tablet](screenshots/06-tablet.webp) | ![Dashboard on a phone](screenshots/07-mobile.webp) | ![Dashboard on a short phone screen](screenshots/08-mobile-short.webp) | ![Dashboard on a phone in landscape](screenshots/09-landscape.webp) |
+
+Every shot is a fresh page load, so the numbers differ. The three mood shots were taken by reloading until that mood came up.
 
 ## 🕹 How It Works
 
-1. On load, `script.js` calls `updateData()` once, then every 2000 ms with `setInterval`.
-2. `updateData()` picks a Bitcoin price between $60,000 and $65,000 and an Ethereum price between $3,000 and $3,300, and writes them into the cards.
-3. The mood depends on the Bitcoin price: above $62,000 is Bullish, below $58,000 is Bearish, anything else is Neutral.
+1. Each coin gets an opening price (Bitcoin $62,500, Ethereum $3,150) and starts up to ±3 % away from it.
+2. Every 2000 ms `updateData()` moves each price by a small random step (±0.4 % for Bitcoin, ±0.5 % for Ethereum) with a gentle pull back toward the open, so it wanders but never runs away.
+3. The cards show the price with `Intl.NumberFormat` and the change against the open.
+4. The mood follows Bitcoin's change: above +1 % Bullish, below −1 % Bearish, otherwise Neutral.
 
 ## 🚀 Getting Started
 
@@ -73,7 +85,7 @@ python3 -m http.server 8000
 javascript-crypto-dashboard/
 ├── index.html      # header + three cards (Bitcoin, Ethereum, Market Mood)
 ├── style.css       # dark theme, glow background, glass cards, animations, breakpoint
-├── script.js       # updateData(): simulated prices + mood, refreshed every 2 s
+├── script.js       # random-walk prices, daily change and mood, refreshed every 2 s
 ├── screenshots/    # README images
 ├── LICENSE
 └── README.md
@@ -83,7 +95,7 @@ javascript-crypto-dashboard/
 
 - 🧱 HTML5
 - 🎨 CSS3 (Grid, radial gradients, `backdrop-filter`, keyframe animations)
-- ⚙️ JavaScript ES6 (DOM updates, `setInterval`)
+- ⚙️ JavaScript ES6 (DOM updates, `setInterval`, `Intl.NumberFormat`)
 - 🔤 [Inter](https://fonts.google.com/specimen/Inter) from Google Fonts
 
 ## 🤝 Contributing
